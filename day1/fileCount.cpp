@@ -66,7 +66,7 @@ int main() {
     }
   }
 
-  cout << "The most common numbers are:\n";
+  cout << "The 3 most common numbers are:\n";
   for (int i = 0; i < 3; i++) {
     cout << uniNums[i] << " with " << freqCount[i] << " instances.\n";
   }
