@@ -4,6 +4,14 @@
 #include <vector>
 using namespace std;
 
+bool isACorner(vector<coord> pointList, int x, int y) {
+  for (coord point : pointList) {
+    if (point.x = x && point.y = y) {
+      return true;
+    }
+  }
+}
+
 int main() {
   vector<string> grid;
   ifstream file("map.txt");
@@ -29,7 +37,27 @@ int main() {
     }
   }
 
-  
+  int numSquare = 0;
+
+  for (int index1 = 0; index1 < pointList.size(); index1++) {
+    for (int index2 = index1 + 1; index2 < pointList.size(); index2++) {
+      coord leftPoint = pointList.at(index1);
+      coord rightPoint = pointList.at(index2);
+
+      if (leftPoint.y != rightPoint.y) {
+        continue;
+      }
+
+      int sideDist = rightPoint.x - leftPoint.x;
+      int match = leftPoint.y + sideDist;
+
+      if (isACorner(pointList, leftPoint.x, match) && isACorner(pointList, rightPoint.x, match)) {
+        numSquare++;
+      }
+    }
+  }
+
+  cout << "Square found: " << numSquare << endl;
   
   return 0;
 }
