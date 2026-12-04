@@ -4,6 +4,8 @@
 #include <fstream>
 using namespace std;
 
+//Challenge:  Find the least common 3 numbers from the Input Data and multiply them.
+
 int main() {
   int values[2000];
   int uniNums[2000];

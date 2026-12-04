@@ -5,9 +5,11 @@
 #include <cstddef>
 using namespace std;
 
+//challenge:  check for squares.
+
 struct coord {
-  int x;
-  int y;
+  size_t x;
+  size_t y;
 };
 
 bool isACorner(vector<coord> pointList, int x, int y) {
